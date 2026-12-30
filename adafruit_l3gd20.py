@@ -372,7 +372,7 @@ class L3GD20_SPI(L3GD20):
 
     @property
     def gyro_raw(self) -> Tuple[int, int, int]:
-        """Gives the dynamic rate raw gyro readings, in units rad/s."""
+        """Gives the dynamic rate raw gyro readings, as signed 16-bit counts."""
         buffer = self._spi_bytearray6
         self.read_bytes(_L3GD20_REGISTER_OUT_X_L_X40, buffer)
-        return tuple(radians(x) for x in unpack("<hhh", buffer))
+        return unpack("<hhh", buffer)
